@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { subscribeToVendors } from '../services/vendors.js'
 
 export function useVendors(){
     // grab from main
@@ -11,28 +12,13 @@ export function useVendors(){
     const reload = () => setReloadKey((k) => k + 1)
 
     useEffect(() => {
-        const controller = new AbortController()
         setLoading(true)
         setError(null)
-        fetch('/api/vendors.json', { signal: controller.signal })
-        .then((res) => {
-            // TODO: if res.ok is false, throw new Error(`HTTP ${res.status}`)
-            if(!res.ok) throw new Error(`HTTP ${res.status}`)
-            return res.json()
-        })
-        .then((data) => {
-            setVendors(data)
-            // no setSelectedVendorId
-        })
-        .catch((err) => {
-            // TODO: call setError(err.message), but NOT when err.name is 'AbortError'
-            if(err.name !== 'AbortError') setError(err.message)
-        })
-        .finally(() => {
-            if (!controller.signal.aborted) setLoading(false)
-        })
-
-        return () => controller.abort() // cleanup: cancel an old request
+        const unsubscribe = subscribeToVendors(
+            (data) => { setVendors(data); setLoading(false) },
+            (err) => { setError(err.message); setLoading(false) },
+        )
+        return unsubscribe // stop listening when the component unmounts
     }, [reloadKey])
 
     return { vendors, loading, error, reload }

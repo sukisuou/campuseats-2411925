@@ -1,8 +1,14 @@
-import { useCart } from '../hooks/useCart.js'
+import { useMyOrders } from '../hooks/useMyOrders'
+import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 export function OrdersPage() {
-    const { orders, deleteOrder } = useCart()
+    const { orders, loading, error } = useMyOrders()
 
+    if(loading) return <Loading/>
+    if(error) return <ErrorMessage message = {error} onRetry = {reload} />
+        
     // catch null or zero order
     if(!orders || orders.length === 0){
         return (
@@ -15,38 +21,18 @@ export function OrdersPage() {
 
     return (
         <div>
-            <h2>Orders</h2>
-            <div className = "grid">
+            <ul className="order-list">
                 {orders.map((order) => (
-                    <div key={order.id} className="card order-card">
-                        <p><strong>Order #{order.id}</strong></p>
-                        <p className = "muted">
-                            {new Date(order.createdAt).toLocaleDateString()}
-                        </p>
-                        <p className = "muted">
-                            For {order.name} ({order.mahallah}) : Pickup at {order.pickupTime}
-                        </p>
-
-                        <ul className = "cart-list">
-                            {order.items.map((line) => (
-                                <li key = {line.item.id} className = "cart-line">
-                                    <span>{line.item.name} × {line.qty}</span>
-                                    <span>RM {(line.item.price * line.qty).toFixed(2)}</span>
-                                </li>
-                            ))}
-                        </ul>
-
-                        <p style = {{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', fontWeight: 'bold' }}>
-                            <span>Total:</span>
-                            <span style = {{marginRight: '30px'}}>RM {order.total.toFixed(2)}</span>
-                        </p>
-
-                        <button type = "button" className = "btn-danger" onClick = {() => deleteOrder(order.id)}>
-                            Delete Order
-                        </button>
-                    </div>
+                <div key={order.id} className="card">
+                    <p className="cart-name">{order.vendorName} · pickup {order.pickupTime}</p>
+                    <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
+                    <p className="muted">Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}</p>
+                    <p className="price">RM {order.total.toFixed(2)}</p>
+                    <OrderStatus status={order.status} />
+                    {order.status === 'Received' && <OrderActions order={order} />}
+                </div>
                 ))}
-            </div>
+            </ul>
         </div>
     )
 }

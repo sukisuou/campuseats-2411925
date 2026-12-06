@@ -62,7 +62,7 @@ body { margin: 0; }
   background: var(--green); color: #fff; font-weight: 600; cursor: pointer;
 }
 .btn_2 {
-  width: auto; padding: 0.55rem; border: 1; border-color:#616e7c; border-radius: 4px;
+  width: auto; padding: 0.55rem; border: 0; border-color:#616e7c; border-radius: 4px;
   background: var(--green); color: #fff; font-weight: 600; cursor: pointer;
 }
 .btn:hover:not(:disabled) {
@@ -85,6 +85,7 @@ body { margin: 0; }
   border-color: #dc2626;
 }
 .btn:disabled { background: #c5cbd3; cursor: not-allowed; }
+.btn_2:disabled { background: #c5cbd3; cursor: not-allowed; }
 
 .footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
 
@@ -135,6 +136,17 @@ start; }
   margin: 3rem auto;
   padding: 0 1rem;
 }
+
+.status-steps { display: flex; gap: 0.4rem; list-style: none; padding: 0; flex-wrap:
+wrap; }
+.status-steps li { padding: 0.15rem 0.6rem; border-radius: 999px; background:
+#eef0f3; font-size: 0.8rem; }
+.status-steps li.done { background: var(--green); color: #fff; }
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem;
+ align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }
+.btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
 
 /* my own thingy thingy */
 @keyframes buttonShake {

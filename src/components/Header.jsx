@@ -1,10 +1,12 @@
 // no more button apparently
 import { NavLink } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import { useMyOrders } from '../hooks/useMyOrders.js'
 import { useAuth } from '../hooks/useAuth.js'
 
 function Header() {
-    const { count, orders } = useCart()
+    const { count } = useCart()
+    const { orders } = useMyOrders()
     const { user } = useAuth()
 
     return (
@@ -17,7 +19,7 @@ function Header() {
                     Vendors
                 </NavLink>
                 <NavLink to = "/orders" className = "link btn">
-                    Orders <span className = "badge">{orders.length}</span>
+                    Orders <span className = "badge">{orders?.length ?? 0}</span>
                 </NavLink>
                 <NavLink to = "/cart" className = "link btn">
                     Cart <span className = "badge">{count}</span>

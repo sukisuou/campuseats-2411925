@@ -44,3 +44,15 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
     *changed*: learning to understand the logic of `useState` for `isVendorOpen` in `VendorPage.jsx` and `<textarea>` for description in `ProfilePage.jsx`
     *rejected*: creating a separate `utils/promo.js` file and kept `getPromoDiff()` directly inside DailySpecial.jsx to avoid extra files
 - One thing the AI got wrong and how I fixed it: None, mostly written myself, Gemini only helped with bugs and errors
+
+## Week 6
+- Tool(s): Google Gemini
+- What I asked for: 
+    1) Guidance on migrating the hardcoded `DailySpecial` countdown and 20% drink discount to read live `special` and `specialEndsAt` Firestore fields via `useVendors()`
+    2) Clarifying JavaScript optional chaining (`?.`)
+    3) Reviewing `REFLECTION.md` questions, and M2 screenshots.
+- What I kept, changed or rejected, and why: 
+    *accepted*: Passing `specialVendor?.specialEndsAt` into `getPromoDiff`, and the `REFLECTION.md` Question 3 Firestore path/field breakdown
+    *changed*: `getPromoDiff(specialEndsAt)` change using Firestore `timestamp.toMillis()` and optional chaining (`specialVendor?.specialEndsAt`)
+    *rejected*: -
+- One thing the AI got wrong and how I fixed it: The AI initially assumed `getPromoDiff()` was only called inside `DailySpecial.jsx` (which would have broken my external `getDiscount` calculation by passing `undefined`), and also suggested restricting the 20% drink discount strictly to items from `specialVendor` when my intended feature applies the discount to all `"Drinks"` items across the menu. I caught the external `getPromoDiff(specialVendor?.specialEndsAt)` call in the discount calculation and kept my category-wide `item.category === 'Drinks'` rule intact.

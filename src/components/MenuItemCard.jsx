@@ -1,10 +1,14 @@
 import { DISCOUNT, getPromoDiff } from "./DailySpecial"
 import { useAuth } from '../hooks/useAuth.js'
+import { useVendors } from '../hooks/useVendors.js'
 
 function MenuItemCard({ item, onAdd }) {
     const { user } = useAuth()
+    const { vendors } = useVendors()
+    const itemVendor = vendors.find((v) => v.id === item.vendorId)
+
     const isDrink = item.category === 'Drinks'
-    const getDiscount = isDrink && user && (getPromoDiff() > 0)
+    const getDiscount = isDrink && user && itemVendor?.special && (getPromoDiff(itemVendor?.specialEndsAt) > 0)
     const finalPrice = (getDiscount) ? item.price * ((100 - DISCOUNT) / 100) : item.price
 
     return (
@@ -21,6 +25,7 @@ function MenuItemCard({ item, onAdd }) {
                         <span>🔥RM {finalPrice.toFixed(2)}</span>
                     </>
                 ) : (`RM ${item.price.toFixed(2)}`)}
+                <span className = "muted" style = {{ float: 'right' }}>[{item.category}]</span>
             </p>
             <button className = "btn" disabled = {!item.available} onClick={() => onAdd({ ...item, price: finalPrice })} >
                 {item.available ? 'Add to cart' : 'Sold out'}

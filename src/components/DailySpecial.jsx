@@ -3,32 +3,34 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
+import { useVendors } from '../hooks/useVendors.js'
 
 export const DISCOUNT = 20
-export function getPromoDiff(){
-    const now = new Date()
-    const promoEndTime = new Date()
-    promoEndTime.setHours(22, 0, 0, 0)  // at 10pm cuz why not
-    return promoEndTime - now
+export function getPromoDiff(specialEndsAt){
+    if(!specialEndsAt) return 0
+    return specialEndsAt.toMillis() - Date.now()
 }
 
 function DailySpecial(){
+    const { vendors } = useVendors()
     const [timeLeft, setTimeLeft] = useState('')
     const [count, setCount] = useState(0)
     const [showTada, setShowTada] = useState(false)
-
+    
     const { user } = useAuth()
+    const specialVendor = vendors.find((v) => v.special)
 
     useEffect(() => {
         function updateCountdown(){
-            const diff = getPromoDiff()
+            const diff = getPromoDiff(specialVendor?.specialEndsAt)
+
             if(diff <= 0) { //check if the time's still before the end of day
                 setTimeLeft('Ended')
                 return
             }
 
             //1000 milisecond is 1 second
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24)    //24 hours
+            const hours = Math.floor((diff / (1000 * 60 * 60)))    //24 hours
             const minutes = Math.floor((diff / (1000 * 60)) % 60)   //60 minutes
             const seconds = Math.floor((diff / (1000)) % 60)
 
@@ -40,7 +42,7 @@ function DailySpecial(){
         const timerId = setInterval(updateCountdown, 1000)  //do interval every 1 second cuz... yeah, 1 second
         
         return () => clearInterval(timerId) //cleanup
-    }, [])
+    }, [specialVendor?.specialEndsAt])
 
 
     
@@ -101,7 +103,7 @@ function DailySpecial(){
                             🎉 Today's special for <em>{user.displayName || user.email}</em>!{' '}
                             { timeLeft !== 'Ended' ? (
                                 <span>
-                                    <strong>{DISCOUNT}</strong>% off all drinks! Ends in: <strong>{timeLeft}</strong> 🎉 
+                                    <strong>{DISCOUNT}%</strong> off all drinks! Ends in: <strong>{timeLeft}</strong> 🎉 
                                     Click to hype it up!
                                 </span>
                             ) : (
