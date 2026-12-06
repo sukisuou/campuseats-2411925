@@ -1,30 +1,49 @@
 // personal addition!!! (cuz i wanna see the account at any time, purely decorational tho)
 // using LocalStorage for now, not Firestore yet
+// update: now its on firestone!!!! yes stone not store whatchu gon do about it
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router'
+import { doc, onSnapshot, setDoc } from 'firebase/firestore'
+import { db } from '../firebase.js'
 import { useAuth } from '../hooks/useAuth.js'
-import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
 export function ProfilePage(){
     const { user, logout } = useAuth()
         
     // set a profile description/bio, hehe
-    const [bio, setBio] = useLocalStorage(`bio_${user.uid}`, '')
+    const [bio, setBio] = useState('')
     const [draft, setDraft] = useState(bio)
     const [isEditing, setIsEditing] = useState(false)
 
+    // snapshot for bio
+    const userRef = doc(db, 'user_bio', user.uid)
+    useEffect(() => {
+        const unsubscribe = onSnapshot(
+            userRef, 
+            (snapshot) => {
+                const savedBio = snapshot.exists() ? (snapshot.data().bio || '') : ''
+                setBio(savedBio)
+            }
+        )
+
+        return () => unsubscribe()
+    }, [user])
+
     // editing logic
-    const toggleEdit = () => setIsEditing((prev) => !prev)
-    const saveEdit = () => {
+    const startEdit = () => {
+        setDraft(bio)
+        setIsEditing(true)
+    }
+    const saveEdit = async () => {
         const trimmed = draft.trim()
-        setBio(trimmed)
+        await setDoc(userRef, {bio: trimmed, owner: user.displayName}, {merge: true})
         setDraft(trimmed)
-        toggleEdit()
+        setIsEditing(false)
     }
     const cancelEdit = () => {
         setDraft(bio)
-        toggleEdit()
+        setIsEditing(false)
     }
 
     // logout inside profile
@@ -105,7 +124,7 @@ export function ProfilePage(){
                     ) : (
                         <div>
                             <span style = {placeholder_style}>{bio.trim() || "Nothing to see here..."}</span>
-                            <button type = "button" className = "btn" style = {button_style} onClick = {toggleEdit}>Edit</button>
+                            <button type = "button" className = "btn" style = {button_style} onClick = {startEdit}>Edit</button>
                         </div>    
                     )}
                 </div>
