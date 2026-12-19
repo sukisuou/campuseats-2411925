@@ -90,5 +90,11 @@ service cloud.firestore {
                 && resource.data.studentUid == request.auth.uid
                 && resource.data.status == 'Received';
         }
+
+        // for profile thingy
+        match /user_bio/{uid} {
+            allow read: if signedIn();
+            allow write: if isUser(uid) || isAdmin();
+        }
     }
 }

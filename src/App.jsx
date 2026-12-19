@@ -31,10 +31,10 @@ function App() {
                             <Route path="register" element={<RegisterPage />} />
 
                             <Route element={<ProtectedRoute />}>
-                                <Route path="become-vendor" element={<BecomeVendorPage />} />
                                 <Route path="cart" element={<CartPage />} />
                                 <Route path="orders" element={<OrdersPage />} />
                                 <Route path="profile" element={<ProfilePage />} />
+                                <Route path="become-vendor" element={<BecomeVendorPage />} />
                             </Route>
                             
                             <Route element={<RoleRoute roles={['vendor']} />}>
