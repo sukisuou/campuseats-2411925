@@ -31,7 +31,12 @@ function MenuManager({ vendorId }) {
                             </p>
                             <label><input type="checkbox" checked={item.available} onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)}
                             /> Available</label>
-                            <button type="button" className="btn-danger" onClick={() => deleteMenuItem(vendorId, item.id)}>
+                            <button type="button" className="btn-danger" 
+                                onClick={() => { 
+                                    if(window.confirm(`Delete "${item.name}"?`)) { 
+                                        deleteMenuItem(vendorId, item.id)} 
+                                }
+                            }>
                                 Delete
                             </button>
                             </li>
