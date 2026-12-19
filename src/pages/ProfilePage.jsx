@@ -9,7 +9,7 @@ import { db } from '../firebase.js'
 import { useAuth } from '../hooks/useAuth.js'
 
 export function ProfilePage(){
-    const { user, logout } = useAuth()
+    const { user, role, logout } = useAuth()
         
     // set a profile description/bio, hehe
     const [bio, setBio] = useState('')
@@ -106,7 +106,10 @@ export function ProfilePage(){
             <h1>{user.displayName || user.email}'s profile</h1>
             <div style = {card_style}>
                 {/* Profile Side : Left */}
-                <img src = {user.photoURL || '/default_avatar.jpg'} alt = {user.displayName} referrerPolicy = "no-referrer" style = {image_style}/>
+                <div className = "avatar-col">
+                    <img src = {user.photoURL || '/default_avatar.jpg'} alt = {user.displayName} referrerPolicy = "no-referrer" style = {image_style}/>
+                    <span className = "status open">{role}</span>
+                </div>
                 <div style = {info_style}>
                     <span><strong>Name:</strong> {user.displayName}</span>
                     <span><strong>Email:</strong> {user.email}</span>

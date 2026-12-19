@@ -30,6 +30,7 @@ function isVendorOpen(openHours){
 
 function VendorCard({ vendor }){
     const [isOpen, setIsOpen] = useState(() => isVendorOpen(vendor.openHours))
+    const isActuallyOpen = Boolean(vendor.isOpen) && isOpen
 
     // real time update, no need to refresh
     useEffect(() => {
@@ -48,8 +49,8 @@ function VendorCard({ vendor }){
                 <h3>{vendor.name}</h3>
                 <p className = "muted">{vendor.location}</p>
                 <p className = "muted">Open: {vendor.openHours}</p>
-                <span className = {isOpen ? 'status open' : 'status closed'}>
-                    {isOpen ? 'Open now' : 'Closed'}
+                <span className = {isActuallyOpen ? 'status open' : 'status closed'}>
+                    {isActuallyOpen ? 'Open now' : 'Closed'}
                 </span> 
             </div>
         </Link>

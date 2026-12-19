@@ -39,7 +39,7 @@ function OrderActions({ order }) {
                 Save time
             </button>
             {error && <p className="field-error" role="alert">{error}</p>}
-            <button type="button" style={{ marginLeft: 'auto' }}className="btn-danger" onClick={handleCancel}>
+            <button type="button" style={{ marginLeft: 'auto' }} className="btn-danger" onClick={handleCancel}>
                 Cancel order
             </button>
         </div>

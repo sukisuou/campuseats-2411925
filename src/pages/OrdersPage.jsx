@@ -23,14 +23,14 @@ export function OrdersPage() {
         <div>
             <ul className="order-list">
                 {orders.map((order) => (
-                <div key={order.id} className="card">
-                    <p className="cart-name">{order.vendorName} · pickup {order.pickupTime}</p>
-                    <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
-                    <p className="muted">Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}</p>
-                    <p className="price">RM {order.total.toFixed(2)}</p>
-                    <OrderStatus status={order.status} />
-                    {order.status === 'Received' && <OrderActions order={order} />}
-                </div>
+                    <div key={order.id} className="card">
+                        <p className="cart-name">{order.vendorName} · pickup {order.pickupTime}</p>
+                        <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
+                        <p className="muted">Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}</p>
+                        <p className="price">RM {order.total.toFixed(2)}</p>
+                        <OrderStatus status={order.status} />
+                        {order.status === 'Received' && <OrderActions order={order} />}
+                    </div>
                 ))}
             </ul>
         </div>
