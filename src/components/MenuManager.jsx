@@ -19,34 +19,39 @@ function MenuManager({ vendorId }) {
         catch (err) { setError(err.message) }
     }
     return (
-        <div className="dash-grid">
-            <h2>Menu List</h2>
-            <ul className="card cart-list">
-                {menu.map((item) => (
-                    <li key={item.id} className="cart-line">
-                    <p className="cart-name">
-                        ~ {item.name} · RM{Number(item.price).toFixed(2)}
-                    </p>
-                    <label><input type="checkbox" checked={item.available} onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)}
-                    /> Available</label>
-                    <button type="button" className="btn-danger" onClick={() => deleteMenuItem(vendorId, item.id)}>
-                        Delete
-                    </button>
-                    </li>
-                ))}
-            </ul>
-            <br/>
-            <form className="card form" onSubmit={handleAdd}>
-                <h3>Add an item</h3>
-                {['name', 'description', 'price', 'category', 'photoUrl'].map(
-                    (f) => (<input key={f} name={f} placeholder={f === 'photoUrl' ? 'Photo link (optional)' : f}
-                    type={f === 'price' ? 'number' : 'text'} 
-                    value={values[f]} 
-                    onChange={handleChange} />
-                ))}
-                {error && <p className="field-error" role="alert">{error}</p>}
-                <button type="submit" className="btn">Add item</button>
-            </form>
+        <div className="dash-grid" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+            <div className = "card">
+                <h3>Menu List</h3>
+                <div>
+                    <ul className="cart-list">
+                        {menu.map((item) => (
+                            <li key={item.id} className="cart-line">
+                            <p className="cart-name">
+                                {item.name} · RM{Number(item.price).toFixed(2)}
+                            </p>
+                            <label><input type="checkbox" checked={item.available} onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)}
+                            /> Available</label>
+                            <button type="button" className="btn-danger" onClick={() => deleteMenuItem(vendorId, item.id)}>
+                                Delete
+                            </button>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <form className="card form" onSubmit={handleAdd}>
+                    <h3>Add an item</h3>
+                    {['name', 'description', 'price', 'category', 'photoUrl'].map(
+                        (f) => (<input key={f} name={f} placeholder={f === 'photoUrl' ? 'Photo link (optional)' : f}
+                        type={f === 'price' ? 'number' : 'text'} 
+                        value={values[f]} 
+                        onChange={handleChange} />
+                    ))}
+                    {error && <p className="field-error" role="alert">{error}</p>}
+                    <button type="submit" className="btn">Add item</button>
+                </form>
+            </div>
         </div>
     )
 }
