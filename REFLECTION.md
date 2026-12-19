@@ -63,3 +63,17 @@ Orders is a top-level collection because both student and vendor need to see it,
 Reac runs on user's browser, so hiding a button only changes the UI and does not lock the database. Anyone can open a DevTools to inspect the code or send a direct Firestore request to update a menu price. 
 
 What actually stops it is the **Firestore rules** running on Google servers, which checks every single request before it touches the database. Based on the rules we have, it only allows an admin or a signed-in users whose UID matches the `vendorOwner(vendorId)` to change a menu item. Anyone else who are not allowed inside the rules will get rejected from the server side, which throws `permission denied` error or something.
+
+
+# Week 8 reflection
+1. *List your tests (at least 3). For each: what it checks, and what bug it would catch.*
+- `validation.test.js`: Checks form and checkout validation rules. Catches bugs where empty or invalid inputs accidentally pass through.
+- `features.test.js`: Checks pure `formatCountdown` function using `vi.useFakeTimers()` for 2 hr 5 min, under 1 min, ended, and missing endTime cases. Catches math bugs or broken expiration handling before displaying wrong time.
+- `ProtectedRoute.test.jsx`: Checks that logged-out or unauthorized users get blocked from protected routes. Catches security leaks where someone shouldnt be able to view a route.
+
+2. *Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.*
+First, I ran `firebase init hosting` after building the app, setting `dist` as the public folder, turned on single-app rewrites, and added `deploy` script inside `package.json`. Then, I ran `npm run deploy` to build and upload both app and `firestore.rules` to `campuseats-2411925`. My live URL after deploying is https://campuseats-2411925.web.app/, and was tested with deep routes like `/orders`. One problem I hit was opening `/admin` crashed the app with `Minified React error #306 (args[]=undefined)`, which also showed up on the dev. Turns out `React.lazy()` requires default export, while most of my pages were using named exports. Changing those fixes the crash, then re-running `npm run deploy` pushed the working build live again.
+
+3. *One decision from Weeks 5–8 you would make differently now, and why.*
+- **What I'd change**: Seperate pure logic from Firebase code right from the start.
+- **Why**: Earlier, I had `getPromoDiff` directly inside `DailySpecial.jsx` which calls Firestore's `.toMillis()`, then imported into `MenuItemCard.jsx`. When Week 8 required unit testing, the cououpling forced me to refactor both components cleaner, hence avoicing cross-component imports.

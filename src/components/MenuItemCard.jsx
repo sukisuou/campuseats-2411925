@@ -1,6 +1,8 @@
-import { DISCOUNT, getPromoDiff } from "./DailySpecial"
+import { memo } from 'react'
+import { DISCOUNT } from "./DailySpecial"
 import { useAuth } from '../hooks/useAuth.js'
 import { useVendors } from '../hooks/useVendors.js'
+import { formatCountdown } from '../features.js'
 
 function MenuItemCard({ item, onAdd }) {
     const { user } = useAuth()
@@ -8,7 +10,7 @@ function MenuItemCard({ item, onAdd }) {
     const itemVendor = vendors.find((v) => v.id === item.vendorId)
 
     const isDrink = item.category === 'Drinks'
-    const getDiscount = isDrink && user && itemVendor?.special && (getPromoDiff(itemVendor?.specialEndsAt) > 0)
+    const getDiscount = isDrink && user && itemVendor?.special && (formatCountdown(itemVendor?.specialEndsAt?.toMillis()) !== 'Ended')
     const finalPrice = (getDiscount) ? item.price * ((100 - DISCOUNT) / 100) : item.price
 
     return (
@@ -34,4 +36,4 @@ function MenuItemCard({ item, onAdd }) {
     )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard)   // re-render only when item or onAdd change

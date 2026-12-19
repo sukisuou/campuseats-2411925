@@ -4,12 +4,13 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { useVendors } from '../hooks/useVendors.js'
+import { formatCountdown } from '../features.js'
 
 export const DISCOUNT = 20
-export function getPromoDiff(specialEndsAt){
-    if(!specialEndsAt) return 0
-    return specialEndsAt.toMillis() - Date.now()
-}
+// export function getPromoDiff(specialEndsAt){
+//     if(!specialEndsAt) return 0
+//     return specialEndsAt.toMillis() - Date.now()
+// }
 
 function DailySpecial(){
     const { vendors } = useVendors()
@@ -22,20 +23,8 @@ function DailySpecial(){
 
     useEffect(() => {
         function updateCountdown(){
-            const diff = getPromoDiff(specialVendor?.specialEndsAt)
-
-            if(diff <= 0) { //check if the time's still before the end of day
-                setTimeLeft('Ended')
-                return
-            }
-
-            //1000 milisecond is 1 second
-            const hours = Math.floor((diff / (1000 * 60 * 60)))    //24 hours
-            const minutes = Math.floor((diff / (1000 * 60)) % 60)   //60 minutes
-            const seconds = Math.floor((diff / (1000)) % 60)
-
-            const pad = (n) => String(n).padStart(2, '0')
-            setTimeLeft(`${pad(hours)}:${pad(minutes)}:${pad(seconds)}`)
+            const endTime = specialVendor?.specialEndsAt?.toMillis()
+            setTimeLeft(formatCountdown(endTime))
         }
 
         updateCountdown()

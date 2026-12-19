@@ -67,3 +67,16 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
     *changed*: -
     *rejected*: -
 - One thing the AI got wrong and how I fixed it: none
+
+## Week 8
+- Tool(s): Google Gemini
+- What I asked for:
+    1) Help finishing `TODO 2` and `TODO 3`.
+    2) Fixing the `useAuth must be used inside <AuthProvider>` error in `MenuItemCard.test.jsx`.
+    3) Refactoring `getPromoDiff` out of `DailySpecial.jsx` into a pure `formatCountdown` helper in `src/features.js` for unit testing.
+    4) Debugging `Minified React error #306` on `/admin` and helping with Week 8 `REFLECTION.md` answers.
+- What I kept, changed or rejected, and why:
+    *accepted*: Added `vi.mock('../hooks/useAuth.js', ...)` with `beforeEach` in `MenuItemCard.test.jsx` to match the component's `useAuth()` call. Extracted `formatCountdown(endTime)` into `src/features.js` so `vi.useFakeTimers()` actually runs inside the test.
+    *changed*: Updated `MenuItemCard.jsx` to also use `formatCountdown` instead of keeping `getPromoDiff` inside `DailySpecial.jsx` (and used strict `!==` in `DailySpecial.jsx`).
+    *rejected*: Skipped keeping `getPromoDiff` as a separate exported helper since `formatCountdown` covered both components cleanly.
+- One thing the AI got wrong and how I fixed it: At first, the AI thought `error #306` was just a normal import/export mismatch on `AdminPage.jsx` or `Status.jsx` and forgot to check `React.lazy()`. Once I sent `App.jsx`, we spotted that `lazy()` requires default exports, so I converted the three lazy-loaded pages to default exports and redeployed with `npm run deploy`.

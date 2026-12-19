@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { CartProvider } from './context/CartProvider.jsx'
 import { Layout } from './components/Layout.jsx'
@@ -11,12 +12,13 @@ import { RegisterPage } from './pages/RegisterPage.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { ProtectedRoute } from './components/ProtectedRoute.jsx'
 import { ProfilePage } from './pages/ProfilePage.jsx'
-import { SeedPage } from './pages/SeedPage.jsx'
-
 import { RoleRoute } from './components/RoleRoute.jsx'
-import { DashboardPage } from './pages/DashboardPage.jsx'
 import { BecomeVendorPage } from './pages/BecomeVendorPage.jsx'
-import { AdminPage } from './pages/AdminPage.jsx'
+
+// delete the normal imports of these three pages, and use:
+const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'))
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
+const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
 
 function App() {
     return (

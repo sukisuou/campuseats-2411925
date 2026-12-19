@@ -15,7 +15,7 @@ function toLocalInput(ts) {
     return new Date(d.getTime() - offset).toISOString().slice(0, 16)
 }
 
-export function DashboardPage() {
+function DashboardPage() {
     const { user } = useAuth()
     const { data: vendor, loading } = useSubscription(subscribeToMyVendor, [user?.uid])
     const [endsAt, setEndsAt] = useState('')
@@ -67,3 +67,5 @@ export function DashboardPage() {
         </section>
     )
 }
+
+export default DashboardPage

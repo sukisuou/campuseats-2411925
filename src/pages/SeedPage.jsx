@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { seedDemoData } from '../services/vendors.js'
 
-export function SeedPage() {
+function SeedPage() {
     const [message, setMessage] = useState('')
 
     async function handleSeed() {
@@ -23,3 +23,5 @@ export function SeedPage() {
         </section>
     )
 }
+
+export default SeedPage

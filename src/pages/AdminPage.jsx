@@ -3,7 +3,7 @@ import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToPendingVendors, approveVendor } from '../services/vendors.js'
 import { Loading } from '../components/Status.jsx'
 
-export function AdminPage() {
+function AdminPage() {
     const { data: pending, loading } = useSubscription(subscribeToPendingVendors, [], [])
     const [message, setMessage] = useState('')
     async function handleApprove(vendor) {
@@ -30,3 +30,5 @@ export function AdminPage() {
         </section>
     )
 }
+
+export default AdminPage
