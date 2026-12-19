@@ -7,9 +7,12 @@ import { useNavigate } from 'react-router'
 import { doc, onSnapshot, setDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { subscribeToMyVendor } from '../services/vendors.js'
+import { useSubscription } from '../hooks/useSubscription.js'
 
 export function ProfilePage(){
     const { user, role, logout } = useAuth()
+    const { data: vendor } = useSubscription(subscribeToMyVendor, [user?.uid])
         
     // set a profile description/bio, hehe
     const [bio, setBio] = useState('')
@@ -28,7 +31,7 @@ export function ProfilePage(){
         )
 
         return () => unsubscribe()
-    }, [user])
+    }, [user?.uid])
 
     // editing logic
     const startEdit = () => {
@@ -114,6 +117,9 @@ export function ProfilePage(){
                     <span><strong>Name:</strong> {user.displayName}</span>
                     <span><strong>Email:</strong> {user.email}</span>
                     <span><strong>UID:</strong> {user.uid}</span>
+                    {role === 'vendor' && (
+                        <span><strong>Vendor:</strong> {vendor?.name}</span>
+                    )}
                 </div>
                 {/* Description Side : Right */}
                 <div style = {bio_style}>

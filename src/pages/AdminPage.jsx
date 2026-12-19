@@ -18,12 +18,14 @@ export function AdminPage() {
         {message && <p role="status">{message}</p>}
         {pending.length === 0 && <p className="muted">No applications waiting.</p>}
         <ul className="order-list">
-        {pending.map((v) => (
-        <li key={v.id} className="card row">
-        <p className="cart-name">{v.name} · {v.location}</p>
-        <button className="btn btn-small" onClick={() => handleApprove(v)}>Approve</button>
-        </li>
-        ))}
+            {pending.map((v) => (
+                <li key={v.id} className="card row" style = {{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="cart-name">{v.name} · {v.location}</span>
+                    <button className="btn_2 btn-small" style = {{ marginLeft: 'auto' }} onClick={() => handleApprove(v)}>
+                        Approve
+                    </button>
+                </li>
+            ))}
         </ul>
         </section>
     )
