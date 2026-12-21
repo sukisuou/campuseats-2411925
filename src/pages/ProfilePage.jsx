@@ -17,6 +17,7 @@ export function ProfilePage(){
     // set a profile description/bio, hehe
     const [bio, setBio] = useState('')
     const [draft, setDraft] = useState(bio)
+    const [showEmail, setShowEmail] = useState(false)
     const [isEditing, setIsEditing] = useState(false)
 
     // snapshot for bio
@@ -114,9 +115,18 @@ export function ProfilePage(){
                     <span className = "status open">{role}</span>
                 </div>
                 <div style = {info_style}>
-                    <span><strong>Name:</strong> {user.displayName}</span>
-                    <span><strong>Email:</strong> {user.email}</span>
-                    <span><strong>UID:</strong> {user.uid}</span>
+                    <span><strong>Name: </strong>{user.displayName}</span>
+
+                        <span><strong>Email: </strong>
+                            <span>{ showEmail ? user.email : `${user.email.slice(0, 2)}***@${user.email.split('@')[1]}`}</span>
+                            {' '}
+                            <button type = "button" className = "btn btn-small" style = {{ ...button_style, marginLeft: 'auto' }} onClick = {() => {setShowEmail(prev => !prev)}}>
+                                { showEmail ? 'Hide' : 'Show' }
+                            </button>
+                        </span>
+
+                    <span><strong>UID: </strong>{user.uid}</span>
+
                     {role === 'vendor' && (
                         <span><strong>Vendor:</strong> {vendor?.name}</span>
                     )}
